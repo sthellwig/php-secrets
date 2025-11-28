@@ -4,8 +4,9 @@ require_once 'vendor/autoload.php';
 use Monolog\Logger;
 use Monolog\Handler\StreamHandler;
 use GuzzleHttp\Client;
-use Twig\Environment;
-use Twig\Loader\FilesystemLoader;
+// Twig 1.18.0 verwendet Twig_ Namespace (alte Version)
+require_once 'vendor/twig/twig/lib/Twig/Autoloader.php';
+Twig_Autoloader::register();
 
 // Schwachstelle 1: Monolog 1.7.0 - Log Injection
 // CVE-2021-45046 ähnliche Probleme mit Log-Injection
@@ -33,8 +34,8 @@ try {
 
 // Schwachstelle 3: Twig 1.18.0 - Template Injection / Code Injection
 // Alte Version mit bekannten Template-Injection-Schwachstellen
-$loader = new FilesystemLoader(__DIR__ . '/templates');
-$twig = new Environment($loader, [
+$loader = new Twig_Loader_Filesystem(__DIR__ . '/templates');
+$twig = new Twig_Environment($loader, [
     'autoescape' => false, // Schwachstelle: Auto-Escape deaktiviert
     'debug' => true
 ]);
